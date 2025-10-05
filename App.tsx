@@ -1,45 +1,45 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, { useState } from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import Navbar from './src/components/Navbar';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+import Calls from './src/screens/Calls';
+import Chats from './src/screens/Chats';
+import Updates from './src/screens/Updates';
+import CameraScr from './src/screens/CameraScr';
+import Groups from './src/screens/Groups';
+import ChatList from './src/screens/ChatList';
+import Profile from './src/screens/Profile';
+import ZoomImage from './src/screens/ZoomImage';
+import StartChat from './src/screens/StartChat';
+import OwnerProfile from './src/screens/OwnerProfile';
 
-  return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+
+const Stack =  createStackNavigator()
+export default function App() {
+  const[activeTab, setActiveTab] = useState("Chats")
+
+  return(
+<NavigationContainer>
+  <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
+  <Stack.Navigator
+   screenOptions={{headerShown: false}}>
+
+    <Stack.Screen name='ChatList' component={ChatList} />
+      <Stack.Screen name='Chats' component={Chats} />
+        <Stack.Screen name='Calls' component={Calls} />
+          <Stack.Screen name='Updates' component={Updates} />
+            <Stack.Screen name='Groups' component={Groups} />
+              <Stack.Screen name='Camera' component={CameraScr} />
+                    <Stack.Screen name='Profile' component={Profile} />
+                       <Stack.Screen name='StartChat' component={StartChat} />
+                    <Stack.Screen  name='ZoomImage' component={ZoomImage}
+                    options={{headerShown: false}} />
+                    <Stack.Screen name='OwnerProfile' component={OwnerProfile} />
+                    
+               
+  </Stack.Navigator>
+</NavigationContainer>
   );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;
